@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# The one check, the same on a laptop and in CI. It needs no keys, database or running server.
+set -euo pipefail
+cd "$(dirname "$0")/web"
+
+npx --no-install tsc --noEmit
+npx --no-install eslint --quiet
+npx --no-install jest --ci

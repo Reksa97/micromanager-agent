@@ -1,14 +1,16 @@
 /**
  * MCP Scope Authorization Tests
- * Tests the scope-based authorization system for MCP tools
+ * Tests the scope-based authorization system for MCP tools against a running
+ * server. Skipped unless its URL and development API key are in the environment.
  */
 
 import { describe, it, expect } from '@jest/globals';
 
-describe('MCP Scope Authorization', () => {
-  const MCP_URL = process.env.NEXT_PUBLIC_MICROMANAGER_MCP_SERVER_URL;
-  const DEV_API_KEY = process.env.MCP_DEVELOPMENT_API_KEY;
+const MCP_URL = process.env.NEXT_PUBLIC_MICROMANAGER_MCP_SERVER_URL;
+const DEV_API_KEY = process.env.MCP_DEVELOPMENT_API_KEY;
+const describeWithServer = MCP_URL && DEV_API_KEY ? describe : describe.skip;
 
+describeWithServer('MCP Scope Authorization', () => {
   // Helper to parse SSE responses
   function parseSSE(text: string): any {
     const lines = text.split('\n');

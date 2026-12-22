@@ -93,10 +93,10 @@ describe("Telegram-Google Linking", () => {
 
       // Should upsert Google account
       expect(mockAccountsCollection.updateOne).toHaveBeenCalledWith(
-        { userId: "user-id-123", provider: "google" },
+        { userId: mockUser._id, provider: "google" },
         {
           $set: {
-            userId: "user-id-123",
+            userId: mockUser._id,
             type: "oauth",
             provider: "google",
             providerAccountId: mockGoogleAccount.providerAccountId,
@@ -123,7 +123,9 @@ describe("Telegram-Google Linking", () => {
     it("should handle linking without email", async () => {
       mockUsersCollection.findOne.mockResolvedValue(mockUser);
 
-      const accountWithoutEmail = { ...mockGoogleAccount };
+      const accountWithoutEmail: Omit<typeof mockGoogleAccount, "email"> & {
+        email?: string;
+      } = { ...mockGoogleAccount };
       delete accountWithoutEmail.email;
 
       await linkTelegramUserToGoogle(telegramId, accountWithoutEmail);
@@ -146,7 +148,7 @@ describe("Telegram-Google Linking", () => {
       await linkTelegramUserToGoogle(telegramId, updatedAccount);
 
       expect(mockAccountsCollection.updateOne).toHaveBeenCalledWith(
-        { userId: "user-id-123", provider: "google" },
+        { userId: mockUser._id, provider: "google" },
         {
           $set: expect.objectContaining({
             access_token: "new-access-token",

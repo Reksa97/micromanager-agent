@@ -2,8 +2,9 @@
 
 ## CRITICAL: Test Before Deploy
 ```bash
-cd web && npm run build  # MUST pass
-cd web && npm run test   # Run Playwright E2E tests
+./check                        # Types, lint and unit tests. CI runs the same on every push
+cd web && npm run build        # MUST pass
+cd web && npx playwright test  # E2E, needs a running server and the test users
 ```
 
 ## Stack
@@ -17,7 +18,7 @@ cd web && npm run test   # Run Playwright E2E tests
 ```bash
 npm run dev     # Port 3000, HTTPS enabled (https://localhost:3000)
 npm run build   # Test before push!
-npm run test    # Playwright E2E
+npm run test    # Unit tests
 npm run lint    # Fix errors
 ```
 
@@ -119,7 +120,7 @@ Serverless functions terminate after response. Always await async work.
 ## Dev Workflow
 1. Make changes
 2. `npm run build` (MUST pass)
-3. `npm run test` (Playwright E2E)
+3. `./check`, then `npx playwright test` in `web/`
 4. Commit & push to `dev`
 5. **Wait** for deployment
 6. **Test in production**

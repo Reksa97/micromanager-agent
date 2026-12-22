@@ -14,6 +14,7 @@ const eslintConfig = [
   {
     ignores: [
       "node_modules/**",
+      "google-calendar-mcp/**",
       ".next/**",
       ".next-dev/**",
       "out/**",
@@ -22,6 +23,10 @@ const eslintConfig = [
       "coverage/**",
       "jest.setup.js",
     ],
+  },
+  {
+    files: ["__tests__/**"],
+    rules: { "@typescript-eslint/no-explicit-any": "off" },
   },
 ];
 
